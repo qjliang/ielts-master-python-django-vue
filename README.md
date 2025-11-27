@@ -73,35 +73,271 @@ ielts-master-python-django-vue/
 └── README.md
 ```
 
-## 已完成的工作
+## 项目状态
 
-### ✅ 1. 项目初始化
-- [x] 创建项目目录结构
-- [x] Django项目配置 (config/settings.py)
-- [x] URL路由配置
-- [x] 10个Django应用结构
-- [x] 虚拟环境创建
-- [x] 依赖文件 (requirements.txt)
-- [x] 环境变量配置 (.env.example)
+**当前完成度**: 约 50%
+**最后更新**: 2025-11-25
 
-### ✅ 2. 用户认证模块
-- [x] 自定义User模型 (AbstractBaseUser)
-- [x] UserProfile模型 (游戏化属性)
-- [x] SkillProgress模型 (技能进度)
+### ✅ 已完成模块 (8个)
 
-### ✅ 3. 词汇模块 - 部分完成
-- [x] Vocabulary模型 (词汇表)
-- [x] UserVocabulary模型 (学习进度)
+1. **认证模块** (100%)
+   - Models: User, UserProfile, SkillProgress
+   - Serializers: 8个完整序列化器
+   - Views: 8个API端点 (注册、登录、登出、用户信息、资料更新等)
+   - URLs: 完整路由配置
+
+2. **词汇模块** (100%)
+   - Models: Vocabulary, UserVocabulary
+   - Serializers: 5个序列化器 (集成间隔重复算法)
+   - Views: 2个ViewSet，6个主要端点
+   - 核心功能: 今日学习任务、学习统计、进度追踪
+   - 算法: SuperMemo-2 简化版间隔重复算法
+
+3. **阅读模块** (100%)
+   - Models: ReadingPassage, ReadingPractice
+   - Serializers: 2个序列化器 (含自动评分)
+   - Views: 1个ViewSet，6个端点
+   - 核心功能: 随机文章、练习提交、自动评分、统计分析
+
+4. **写作模块** (100%)
+   - Models: WritingTask, WritingSubmission
+   - Serializers: 4个序列化器 (集成AI评分引擎)
+   - Views: 2个ViewSet，7个端点
+   - 核心功能: AI四维评分、详细反馈、分数趋势分析
+   - 算法: 完整的IELTS写作评分引擎
+
+5. **口语模块** (模型完成)
+   - Models: SpeakingTopic, SpeakingPractice
+   - 状态: 数据模型已定义，API待开发
+
+6. **听力模块** (模型完成)
+   - Models: ListeningMaterial, ListeningPractice
+   - 状态: 数据模型已定义，API待开发
+
+7. **社交模块** (模型完成)
+   - Models: 11个模型 (好友、学习小组、帖子、通知、活动流等)
+   - 状态: 数据模型已定义，API待开发
+
+8. **游戏化模块** (模型完成)
+   - Models: 18个模型 (成就、任务、奖励、商店、排行榜等)
+   - 状态: 数据模型已定义，API待开发
+
+9. **进度追踪模块** (模型完成)
+   - Models: 3个模型 (每日计划、学习会话、学习统计)
+   - 状态: 数据模型已定义，API待开发
+
+### ✅ 核心算法实现
+
+1. **间隔重复算法** (backend/utils/spaced_repetition.py)
+   - SuperMemo-2 简化版实现
+   - 复习间隔: 1天 → 3天 → 7天 → 14天 → 30天 → 60天
+   - 学习状态管理: new → learning → reviewing → mastered
+   - 智能每日学习目标计算
+
+2. **AI写作评分引擎** (backend/utils/ai_scoring.py)
+   - IELTS四维评分系统
+   - Task Achievement (任务完成度)
+   - Coherence & Cohesion (连贯性)
+   - Lexical Resource (词汇资源)
+   - Grammar Accuracy (语法准确性)
+   - 详细反馈和改进建议生成
+
+### ✅ 数据库和数据
+
+- **数据库迁移**: 已创建并应用所有9个应用的迁移文件
+- **超级用户**: 已创建 (admin/admin123456)
+- **种子数据**:
+  - 5个词汇示例
+  - 1篇阅读文章
+  - 2个写作任务
+
+### ✅ API文档
+
+- Swagger UI: http://localhost:8000/api/docs/
+- OpenAPI Schema: http://localhost:8000/api/schema/
+
+---
+
+## 快速启动
+
+详细启动指南请查看 [STARTUP_GUIDE.md](./STARTUP_GUIDE.md)
+
+### 后端启动 (3步)
+
+```bash
+cd backend
+source venv/bin/activate
+python manage.py runserver
+```
+
+### 访问管理后台
+
+- URL: http://localhost:8000/admin/
+- 用户名: `admin`
+- 密码: `admin123456`
+
+### API测试
+
+使用 Swagger UI 测试 API:
+http://localhost:8000/api/docs/
+
+---
 
 ## 待实现功能清单
 
-### 后端 - Django Models (剩余25+个模型)
+### 优先级 ★★★★★ (高优先级)
 
-#### 1. 阅读模块 (apps/reading/models.py)
-```python
-class ReadingPassage(models.Model):
-    """阅读文章"""
-    - id (UUID)
+#### 1. 完成剩余模块 API (预计 3-5天)
+- 口语模块 API (Serializers + Views + URLs)
+- 听力模块 API (Serializers + Views + URLs)
+- 社交模块 API (Serializers + Views + URLs)
+- 游戏化模块 API (Serializers + Views + URLs)
+- 进度追踪模块 API (Serializers + Views + URLs)
+
+#### 2. 添加更多种子数据 (预计 1天)
+- 至少50个词汇
+- 10篇阅读文章
+- 20个写作任务
+- 口语话题和听力材料
+
+### 优先级 ★★★☆☆ (中等优先级)
+
+#### 3. API 测试 (预计 2-3天)
+- 单元测试
+- 集成测试
+- API 端到端测试
+
+#### 4. Vue3 前端开发 (预计 7-10天)
+- 项目初始化和配置
+- 路由和状态管理
+- 页面组件开发
+- API 集成
+
+### 优先级 ★★☆☆☆ (低优先级)
+
+#### 5. 性能优化和部署 (预计 3-5天)
+- PostgreSQL 配置
+- Redis 缓存
+- Celery 异步任务
+- Docker 容器化
+- 云平台部署
+
+---
+
+## 后端 - API 端点详细列表
+
+### 已完成的 API 端点 (30+)
+
+#### 认证模块 `/api/auth/` ✅
+- POST `/register/` - 用户注册
+- POST `/login/` - 用户登录
+- POST `/logout/` - 用户登出
+- GET `/me/` - 获取当前用户信息
+- PUT `/profile/` - 更新用户基本资料
+- PUT `/profile/gamification/` - 更新游戏化资料
+- POST `/change-password/` - 修改密码
+- POST `/refresh/` - 刷新访问令牌
+
+#### 词汇模块 `/api/vocabulary/` ✅
+- GET `/words/` - 词汇列表 (支持过滤、搜索、分页)
+- GET `/words/{id}/` - 词汇详情
+- GET `/words/today_learning/` - 获取今日学习任务 (新词+复习词)
+- POST `/words/{id}/learn/` - 学习/复习单词 (自动计算间隔)
+- GET `/words/stats/` - 词汇学习统计
+- GET `/words/my_progress/` - 我的学习进度
+
+#### 阅读模块 `/api/reading/` ✅
+- GET `/passages/` - 阅读文章列表
+- GET `/passages/{id}/` - 文章详情
+- GET `/passages/random/` - 获取随机文章
+- POST `/passages/{id}/submit_practice/` - 提交阅读练习
+- GET `/passages/my_practices/` - 我的练习记录
+- GET `/passages/stats/` - 阅读统计
+
+#### 写作模块 `/api/writing/` ✅
+- GET `/tasks/` - 写作任务列表
+- GET `/tasks/{id}/` - 任务详情
+- GET `/tasks/random/` - 获取随机任务
+- POST `/submissions/` - 提交写作 (自动AI评分)
+- GET `/submissions/` - 我的提交列表
+- GET `/submissions/stats/` - 写作统计
+- GET `/submissions/{id}/feedback/` - 获取详细AI反馈
+
+### 待开发的 API 端点 (50+)
+
+#### 口语模块 `/api/speaking/` ⏳
+- GET `/topics/` - 口语话题列表
+- GET `/topics/{id}/` - 话题详情
+- GET `/topics/random/` - 随机话题
+- POST `/practices/` - 提交口语练习
+- GET `/practices/` - 我的练习记录
+- GET `/stats/` - 口语统计
+
+#### 听力模块 `/api/listening/` ⏳
+- GET `/materials/` - 听力材料列表
+- GET `/materials/{id}/` - 材料详情
+- POST `/practices/` - 提交听力练习
+- GET `/stats/` - 听力统计
+
+#### 社交模块 `/api/social/` ⏳
+- **好友管理**
+  - GET `/users/search/` - 搜索用户
+  - GET `/friends/` - 好友列表
+  - POST `/friends/request/` - 发送好友请求
+  - GET `/friends/requests/` - 好友请求列表
+  - POST `/friends/requests/{id}/respond/` - 响应好友请求
+  - DELETE `/friends/{id}/` - 删除好友
+
+- **学习小组**
+  - POST `/groups/` - 创建小组
+  - GET `/groups/` - 浏览小组
+  - GET `/groups/my/` - 我的小组
+  - GET `/groups/{id}/` - 小组详情
+  - POST `/groups/{id}/join/` - 加入小组
+  - POST `/groups/{id}/leave/` - 退出小组
+  - GET `/groups/{id}/members/` - 小组成员
+
+- **小组讨论**
+  - GET `/groups/{id}/posts/` - 小组帖子
+  - POST `/groups/{id}/posts/` - 发布帖子
+  - POST `/posts/{id}/like/` - 点赞帖子
+  - GET `/posts/{id}/comments/` - 帖子评论
+  - POST `/posts/{id}/comments/` - 发表评论
+
+- **通知和动态**
+  - GET `/leaderboard/` - 排行榜
+  - GET `/notifications/` - 通知列表
+  - GET `/activity-feed/` - 活动流
+
+#### 游戏化模块 `/api/gamification/` ⏳
+- **任务系统**
+  - GET `/quests/` - 任务列表
+  - POST `/quests/{id}/start/` - 开始任务
+  - POST `/quests/{id}/progress/` - 更新任务进度
+
+- **商店系统**
+  - GET `/shop/items/` - 商店商品
+  - POST `/shop/purchase/` - 购买商品
+
+- **库存系统**
+  - GET `/inventory/` - 我的库存
+  - POST `/inventory/{id}/equip/` - 装备物品
+
+- **每日奖励**
+  - GET `/daily-reward/status/` - 每日奖励状态
+  - POST `/daily-reward/claim/` - 领取每日奖励
+
+- **���就系统**
+  - GET `/achievements/` - 成就列表
+
+#### 进度追踪模块 `/api/progress/` ⏳
+- GET `/overview/` - 进度总览
+- GET `/streak/` - 打卡记录
+- GET `/plans/daily/` - 每日计划
+
+---
+
+## 核心算法实现详解
     - title
     - type (academic/general)
     - level (1-3)
